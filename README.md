@@ -1,44 +1,146 @@
-# Projeto Integrador: Interpretação de Tráfego de Rede
+<div align="center">
+  <img src="./senac_logo.png" width="120" alt="Logo Centro Universitário Senac">
+  <h1>Projeto Integrador: Análise, Diagnóstico e Monitoramento de Rede</h1>
+  <p><strong>Centro Universitário Senac • Tecnologia em Segurança Cibernética</strong></p>
+</div>
 
-**Instituição:** Centro Universitário Senac
-
-**Curso:** Segurança Cibernética 
-
-**Projeto:** Análise, Diagnóstico e Monitoramento de Tráfego de Rede Local
+<div align="center">
+  <img src="https://img.shields.io/badge/Status-Conclu%C3%ADdo-brightgreen" alt="Status">
+  <img src="https://img.shields.io/badge/Ferramenta-Wireshark-blue" alt="Wireshark">
+  <img src="https://img.shields.io/badge/Dataset-ISCX--PCAP-orange" alt="ISCX PCAP">
+</div>
 
 ---
 
-## Visão Geral do Projeto
+## Resumo do Projeto
 
-Este repositório apresenta o diagnóstico técnico e a análise estruturada de uma rede de dados local realizada a partir de arquivos de captura `.pcap`. O objetivo principal consistiu em monitorar, filtrar e interpretar o fluxo de dados em tempo real, validando os conceitos teóricos das camadas do Modelo OSI na prática através da ferramenta **Wireshark**.
+Este repositório contém a documentação técnica, os filtros de busca e a resolução analítica desenvolvida para o **Projeto Integrador**. O escopo do trabalho consistiu no diagnóstico profundo e monitoramento de tráfego de rede local a partir do arquivo de captura oficial **`ISCX-cap-12jun-1630-1635.pcap`**.
 
-### Escopo da Análise de Tráfego
+A investigação foi dividida em duas grandes fases (entregas), mapeando desde a estrutura básica de conexões de serviços essenciais até a perícia forense de ataques e volumetria de pacotes na suíte TCP/IP.
 
-A investigação minuciosa dos pacotes permitiu mapear o comportamento da rede e identificar elementos críticos de infraestrutura:
+---
 
-* **Identificação de Atores:** Mapeamento de nós, descoberta de endereços físicos (MAC) e lógicos (IP), além da distinção clara entre fluxos de clientes e servidores.
-* **Métricas de Performance:** Mensuração do volume de tráfego e contagem precisa de pacotes para diagnosticar gargalos ou anomalias.
-* **Elementos Técnicos:** Análise detalhada da estrutura de quadros Ethernet e segmentação de janelas de comunicação.
+## 🐱‍💻 Escopo de Investigação
 
-## Protocolos Analisados e Filtros Aplicados
+### 1ª Entrega: Mapeamento de Infraestrutura & Serviços Core
+> Focada em identificar a topologia lógica, os servidores ativos e a engenharia de conexões iniciais na rede local.
 
-Para responder a questões específicas de diagnóstico, foram construídos e aplicados filtros avançados no Wireshark, correlacionando as capturas diretamente com as camadas do Modelo OSI:
+<div align="center">
+  <table>
+    <thead>
+      <tr>
+        <th width="30%">Análise</th>
+        <th width="70%">Descrição Detalhada</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Conexão TCP</strong></td>
+        <td>Análise do <code>Three-Way Handshake</code> no pacote 7551 (Sockets e tamanho do segmento).</td>
+      </tr>
+      <tr>
+        <td><strong>Serviços Críticos</strong></td>
+        <td>Mapeamento e localização de servidores de infraestrutura: <code>DNS</code>, <code>SSH</code> e <code>POP</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Auditoria Web</strong></td>
+        <td>Rastreamento cronológico de servidores HTTP ativos na porta 80 por timestamp.</td>
+      </tr>
+      <tr>
+        <td><strong>Camada 2 / 3</strong></td>
+        <td>Associação entre endereços lógicos (IP) e físicos (MAC) a partir do host <code>192.168.1.104</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
-* **Camadas de Aplicação, Apresentação e Sessão:** Análise detalhada de requisições e respostas em protocolos como **HTTP**, **DNS**, **SSH**, **FTP** e **POP**.
-* **Camada de Transporte:** Inspeção de sockets, portas de serviço, controle de fluxo e confiabilidade através de tráfego **TCP** e **UDP**.
-* **Camada de Rede e Enlace:** Monitoramento de tráfego de infraestrutura básica, incluindo a resolução de endereços IP/MAC via **ARP** e a verificação de conectividade e mapeamento de rotas.
+### 2ª Entrega: Análise Forense, Criptografia & Contabilização
+> Focada na identificação de incidentes de segurança, cabeçalhos microscópicos e métricas de tráfego volumétrico.
 
-## Metodologia de Investigação
+<div align="center">
+  <table>
+    <thead>
+      <tr>
+        <th width="30%">Análise</th>
+        <th width="70%">Descrição Detalhada</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Forense SSH</strong></td>
+        <td>Isolamento de tráfego anômalo (Brute Force) e descoberta do IP do atacante.</td>
+      </tr>
+      <tr>
+        <td><strong>Criptografia</strong></td>
+        <td>Auditoria do protocolo <code>SSHv2</code>, identificando cifras e hashes <code>HMAC</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Cabeçalhos TCP/IP</strong></td>
+        <td>Extração de payloads, tamanho de segmentos e bits de controle (Flags, Seq, ACK).</td>
+      </tr>
+      <tr>
+        <td><strong>Volumetria</strong></td>
+        <td>Contagem estatística: IP suspeito, frames de 1500B, portas UDP (1024-1241) e pacotes <code>ARP/ICMP</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
-A abordagem adotada para a resolução de cada caso de estudo no projeto seguiu um rigoroso padrão metodológico estruturado em três etapas:
+---
 
-1. **Definição Conceitual:** Fundamentação teórica do protocolo e das camadas OSI envolvidas.
-2. **Construção de Filtros:** Desenvolvimento da sintaxe exata de filtragem no software Wireshark para isolar os pacotes de interesse.
-3. **Apresentação e Validação:** Demonstração visual e interpretação dos resultados obtidos (como contagem de pacotes e análise de *payload*).
+## 📃 Protocolos Inspecionados & Modelo OSI
 
-## Resultados e Conclusões
+<div align="center">
+  <table>
+    <thead>
+      <tr>
+        <th>Camada OSI</th>
+        <th>Protocolos Monitorados</th>
+        <th>Finalidade no Projeto</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Aplicação</strong></td>
+        <td><code>HTTP</code>, <code>DNS</code>, <code>POP</code>, <code>SSHv2</code></td>
+        <td>Identificação de servidores, requisições web, análise de cifras e assinaturas de ataques.</td>
+      </tr>
+      <tr>
+        <td><strong>Transporte</strong></td>
+        <td><code>TCP</code>, <code>UDP</code></td>
+        <td>Análise de Sockets, Flags de controle (SYN/ACK), integridade e ranges de portas.</td>
+      </tr>
+      <tr>
+        <td><strong>Rede</strong></td>
+        <td><code>IP</code>, <code>ICMP</code></td>
+        <td>Identificação de atores (atacante vs. servidores), payloads de datagramas e testes de conectividade.</td>
+      </tr>
+      <tr>
+        <td><strong>Enlace</strong></td>
+        <td><code>ARP</code> / <code>Ethernet</code></td>
+        <td>Mapeamento de endereços físicos (MAC), amarração de IPs e tamanho de frames.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
-A simulação e a análise prática comprovaram que o monitoramento constante de pacotes é indispensável para o sucesso da segurança defensiva. Os resultados confirmaram que a comunicação eficiente em redes locais depende diretamente do correto mapeamento físico e da relação íntegra entre portas de serviço, permitindo diagnosticar o fluxo de dados e mitigar riscos com precisão.
+---
+
+## 🛠️ Metodologia de Filtros (Wireshark)
+
+A resolução das questões propostas baseou-se na aplicação de filtros de exibição (*Display Filters*) avançados no Wireshark para isolar ruídos e focar nas evidências. Exemplos de estruturas utilizadas:
+
+* **Isolamento de Pacotes Específicos:** `frame.number == 7551`
+* **Análise de Handshake e Flags:** `tcp.flags.syn == 1 and tcp.flags.ack == 0`
+* **Tráfego de Ataque/Serviço:** `ssh` ou `tcp.port == 22`
+* **Ranges e Escopos de Portas:** `udp.srcport >= 1024 and udp.srcport <= 1241`
+* **Protocolos de Infraestrutura Coletivos:** `arp or icmp`
+
+---
+
+## Conclusões do Diagnóstico
+
+A simulação e a engenharia reversa do tráfego contido no dataset `ISCX` validaram de forma prática os conceitos de Segurança Defensiva e Redes de Computadores. A identificação cirúrgica de pacotes (como os números de sequência, payloads da camada de rede e identificação do IP agressor) evidenciou que a visibilidade total do tráfego e o domínio de ferramentas de análise de pacotes são os pilares fundamentais para a mitigação de incidentes em um Centro de Operações de Segurança (SOC).
 
 ---
 
