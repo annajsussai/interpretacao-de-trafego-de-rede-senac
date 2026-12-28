@@ -1,7 +1,7 @@
 <div align="center">
   <img src="./senac_logo.png" width="120" alt="Logo Centro Universitário Senac">
   <h1>Projeto Integrador: Análise, Diagnóstico e Monitoramento de Rede</h1>
-  <p><strong>Centro Universitário Senac • Tecnologia em Segurança Cibernética • 2026</strong></p>
+  <p><strong>Centro Universitário Senac • Tecnologia em Segurança Cibernética</strong></p>
 </div>
 
 <div align="center">
